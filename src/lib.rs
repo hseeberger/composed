@@ -15,7 +15,7 @@
 //! static COMPOSE: LazyLock<Compose> = LazyLock::new(|| compose!("compose.yaml"));
 //!
 //! let postgres = COMPOSE.service("postgres");
-//! assert_eq!(postgres.image().tag(), "18.6-alpine");
+//! assert_eq!(postgres.image().tag(), "19.0-alpine");
 //! assert_eq!(postgres.env("POSTGRES_USER"), "composed");
 //! ```
 //!
@@ -472,12 +472,12 @@ mod tests {
         let postgres = compose.service("postgres");
 
         assert_eq!(postgres.image().name(), "postgres");
-        assert_eq!(postgres.image().tag(), "18.6-alpine");
+        assert_eq!(postgres.image().tag(), "19.0-alpine");
         assert!(
             postgres
                 .image()
                 .tag_with_digest()
-                .starts_with("18.6-alpine@sha256:")
+                .starts_with("19.0-alpine@sha256:")
         );
         assert_eq!(postgres.env("POSTGRES_USER"), "composed");
     }
